@@ -21,6 +21,7 @@ from app.ai.agent import AIAgent
 from app.ai.transfer import need_human_transfer
 from app.models.ticket import Ticket
 from app.core.database import AsyncSessionLocal
+from app.core.config import get_settings
 
 
 router = APIRouter(prefix="/chat", tags=["chat"])
@@ -173,15 +174,26 @@ async def send_message(
 
     # Generate AI reply in background to speed up response
     try:
-        asyncio.create_task(
-            _bg_generate_ai_and_save(
-                tenant_id,
-                conv.session_id,
-                conversation_id,
-                user["uid"],
-                payload.content,
+        if get_settings().streaming_enabled:
+            asyncio.create_task(
+                _bg_generate_ai_stream(
+                    tenant_id,
+                    conv.session_id,
+                    conversation_id,
+                    user["uid"],
+                    payload.content,
+                )
             )
-        )
+        else:
+            asyncio.create_task(
+                _bg_generate_ai_and_save(
+                    tenant_id,
+                    conv.session_id,
+                    conversation_id,
+                    user["uid"],
+                    payload.content,
+                )
+            )
         # Auto title generation in background (best-effort)
         if first_message and (not conv.title or conv.title == "新对话"):
             asyncio.create_task(_bg_generate_title(conversation_id, payload.content))
@@ -265,6 +277,87 @@ async def _bg_generate_ai_and_save(
         except Exception:
             # Swallow background errors to avoid crashing the loop
             pass
+
+
+async def _bg_generate_ai_stream(
+    tenant_id: int,
+    session_id: str,
+    conversation_id: int,
+    user_id: int,
+    user_text: str,
+) -> None:
+    """Background streaming AI generation with WS token push.
+
+    Protocol: ai_stream_start / ai_stream_delta / ai_stream_end / ai_stream_error
+    """
+    from app.ws.manager import manager
+    async with AsyncSessionLocal() as session:
+        ai_msg: Message | None = None
+        try:
+            # placeholder message
+            ai_msg = Message(conversation_id=conversation_id, sender_type="ai", content="")
+            session.add(ai_msg)
+            await session.commit()
+            await session.refresh(ai_msg)
+
+            # notify start
+            try:
+                await manager.notify_user(
+                    user_id,
+                    {"type": "ai_stream_start", "conversation_id": conversation_id, "message_id": ai_msg.id},
+                )
+            except Exception:
+                pass
+
+            agent = AIAgent()
+
+            async def on_token(delta: str) -> None:
+                try:
+                    await manager.notify_user(
+                        user_id,
+                        {
+                            "type": "ai_stream_delta",
+                            "conversation_id": conversation_id,
+                            "message_id": ai_msg.id,
+                            "delta": delta,
+                        },
+                    )
+                except Exception:
+                    pass
+
+            resp = await agent.generate_reply_stream(tenant_id, session_id, user_text, on_token)
+
+            # persist final
+            ai_msg.content = resp.text
+            session.add(ai_msg)
+            await session.commit()
+
+            # notify end with final content
+            try:
+                await manager.notify_user(
+                    user_id,
+                    {
+                        "type": "ai_stream_end",
+                        "conversation_id": conversation_id,
+                        "message_id": ai_msg.id,
+                        "content": resp.text,
+                    },
+                )
+            except Exception:
+                pass
+        except Exception:
+            try:
+                await manager.notify_user(
+                    user_id,
+                    {
+                        "type": "ai_stream_error",
+                        "conversation_id": conversation_id,
+                        "message_id": getattr(ai_msg, "id", None),
+                        "error": "streaming_failed",
+                    },
+                )
+            except Exception:
+                pass
 
 
 class TitleUpdate(BaseModel):

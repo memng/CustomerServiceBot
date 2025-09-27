@@ -9,6 +9,7 @@ from app.core.config import get_settings
 from app.core.database import AsyncSessionLocal
 from .memory import ConversationMemory
 from .rag import RAGRetriever
+from app.core.config import get_settings
 
 
 @dataclass
@@ -132,6 +133,94 @@ class AIAgent:
 
         await self.memory.append(session_id, "ai", reply)
         return AIResponse(text=reply, metadata={"tenant_id": tenant_id, "session_id": session_id})
+
+    async def generate_reply_stream(
+        self,
+        tenant_id: int,
+        session_id: str,
+        message: str,
+        on_token,
+    ) -> AIResponse:
+        """Stream AI reply token-by-token via LangChain callbacks.
+
+        - Calls `on_token(delta: str)` for each token piece.
+        - Returns the final AIResponse when completed.
+        - Falls back to non-streaming generation if streaming not configured.
+        """
+        # Record user message in memory
+        await self.memory.append(session_id, "user", message)
+
+        # Retrieve RAG context
+        snippets: List[str] = []
+        async with AsyncSessionLocal() as session:
+            try:
+                snippets = await self.retriever.retrieve(session, tenant_id, message, top_k=3)
+            except Exception:
+                snippets = []
+
+        cfg = get_settings()
+        api_key = cfg.openai_api_key or os.environ.get("OPENAI_API_KEY")
+        model = cfg.openai_model or os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
+        base_url = cfg.openai_base_url or os.environ.get("OPENAI_BASE_URL")
+
+        reply_full: List[str] = []
+        if api_key:
+            try:
+                # LangChain streaming via AsyncCallbackHandler
+                from langchain_openai import ChatOpenAI
+                from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+                from langchain_core.callbacks import AsyncCallbackHandler
+
+                class _CB(AsyncCallbackHandler):
+                    async def on_llm_new_token(self, token: str, **kwargs) -> None:  # type: ignore[override]
+                        try:
+                            if token:
+                                reply_full.append(token)
+                                await on_token(token)
+                        except Exception:
+                            pass
+
+                sys_prompt = (
+                    "你是一个专业的中文客服助理（AI Agent）。结合提供的知识库上下文，"
+                    "用简洁、友好的语气回答用户问题；若知识不足以确定答案，明确说明，并给出下一步建议。"
+                )
+                context_text = "\n".join(snippets) if snippets else "(无上下文命中)"
+                history: List[Tuple[str, str]] = await self.memory.last(session_id, 6)
+                messages = [SystemMessage(content=sys_prompt)]
+                messages.append(SystemMessage(content=f"知识库上下文：\n{context_text}"))
+                for role, content in history:
+                    if role == "user":
+                        messages.append(HumanMessage(content=content))
+                    else:
+                        messages.append(AIMessage(content=content))
+                messages.append(HumanMessage(content=message))
+
+                llm = ChatOpenAI(
+                    model=model,
+                    api_key=api_key,
+                    base_url=base_url,
+                    temperature=0.2,
+                    streaming=True,
+                    callbacks=[_CB()],
+                )
+                # Invoke and stream via callbacks; await completion
+                _ = await llm.ainvoke(messages)
+                final_text = "".join(reply_full)
+                if not snippets and final_text:
+                    final_text += "\n\n（未命中知识库，基于通用能力回答。如需人工，请输入‘人工’。）"
+                await self.memory.append(session_id, "ai", final_text)
+                return AIResponse(text=final_text, metadata={"tenant_id": tenant_id, "session_id": session_id})
+            except Exception:
+                pass
+
+        # Fallback to non-streaming
+        resp = await self.generate_reply(tenant_id, session_id, message)
+        # push once via on_token so前端至少收到一帧
+        try:
+            await on_token(resp.text)
+        except Exception:
+            pass
+        return resp
 
     async def generate_title(self, user_text: str) -> str:
         """Generate a short conversation title from user's first message.

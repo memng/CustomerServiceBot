@@ -9598,3 +9598,1311 @@ WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
 2025-09-27 14:17:05	INFO	sqlalchemy.engine.Engine	ROLLBACK
 2025-09-27 14:17:05	INFO	app.request	GET /api/v1/chat/conversations/7/messages -> 200 24.0ms
 2025-09-27 14:17:05	INFO	uvicorn.access	127.0.0.1:51175 - "GET /api/v1/chat/conversations/7/messages HTTP/1.1" 200
+2025-09-27 15:30:55	INFO	uvicorn.error	Shutting down
+2025-09-27 15:30:55	INFO	uvicorn.error	connection closed
+2025-09-27 15:30:55	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 15:30:55	ERROR	sqlalchemy.pool.impl.AsyncAdaptedQueuePool	Exception closing connection <AdaptedConnection <aiomysql.connection.Connection object at 0x000001EED9635590>>
+Traceback (most recent call last):
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 374, in _close_connection
+    self._dialect.do_close(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 720, in do_close
+    dbapi_connection.close()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\dialects\mysql\aiomysql.py", line 109, in close
+    self.await_(self._connection.ensure_closed())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\aiomysql\connection.py", line 350, in ensure_closed
+    await self._writer.drain()
+  File "F:\install\python\Lib\asyncio\streams.py", line 386, in drain
+    await self._protocol._drain_helper()
+  File "F:\install\python\Lib\asyncio\streams.py", line 166, in _drain_helper
+    raise ConnectionResetError('Connection lost')
+ConnectionResetError: Connection lost
+2025-09-27 15:30:55	ERROR	sqlalchemy.pool.impl.AsyncAdaptedQueuePool	Exception closing connection <AdaptedConnection <aiomysql.connection.Connection object at 0x000001EED9635450>>
+Traceback (most recent call last):
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 374, in _close_connection
+    self._dialect.do_close(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 720, in do_close
+    dbapi_connection.close()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\dialects\mysql\aiomysql.py", line 109, in close
+    self.await_(self._connection.ensure_closed())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\aiomysql\connection.py", line 350, in ensure_closed
+    await self._writer.drain()
+  File "F:\install\python\Lib\asyncio\streams.py", line 386, in drain
+    await self._protocol._drain_helper()
+  File "F:\install\python\Lib\asyncio\streams.py", line 166, in _drain_helper
+    raise ConnectionResetError('Connection lost')
+ConnectionResetError: Connection lost
+2025-09-27 15:30:55	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 15:30:55	INFO	uvicorn.error	Finished server process [18408]
+2025-09-27 15:30:57	INFO	uvicorn.error	Started server process [19736]
+2025-09-27 15:30:57	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:30:58	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 15:30:58	INFO	uvicorn.error	Application startup complete.
+2025-09-27 15:31:13	INFO	uvicorn.error	Shutting down
+2025-09-27 15:31:13	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 15:31:13	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 15:31:13	INFO	uvicorn.error	Finished server process [19736]
+2025-09-27 15:31:15	INFO	uvicorn.error	Started server process [20680]
+2025-09-27 15:31:15	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:15	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 15:31:15	INFO	uvicorn.error	Application startup complete.
+2025-09-27 15:31:28	INFO	uvicorn.error	Shutting down
+2025-09-27 15:31:28	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 15:31:28	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 15:31:28	INFO	uvicorn.error	Finished server process [20680]
+2025-09-27 15:31:30	INFO	uvicorn.error	Started server process [8276]
+2025-09-27 15:31:30	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:31:30	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 15:31:30	INFO	uvicorn.error	Application startup complete.
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	[generated in 0.00134s] (3, 3, 20)
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 15:31:42	INFO	app.request	GET /api/v1/chat/conversations -> 200 29.7ms
+2025-09-27 15:31:42	INFO	uvicorn.access	127.0.0.1:63042 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	[generated in 0.00095s] (8,)
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	[generated in 0.00204s] (8,)
+2025-09-27 15:31:42	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 15:31:42	INFO	app.request	GET /api/v1/chat/conversations/8/messages -> 200 13.3ms
+2025-09-27 15:31:42	INFO	uvicorn.access	127.0.0.1:63045 - "GET /api/v1/chat/conversations/8/messages HTTP/1.1" 200
+2025-09-27 15:31:42	INFO	uvicorn.error	127.0.0.1:63048 - "WebSocket /ws/chat?tenant=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTkwMzkwODUsInVpZCI6MywidXNlcm5hbWUiOiJ0ZXN0MiIsInRpZCI6Mywicm9sZSI6InVzZXIifQ.4Cgv7arpHJNWQ9xt5qKVMduye_fpNx8QEWV-kn85cSM" [accepted]
+2025-09-27 15:31:42	INFO	uvicorn.error	connection open
+2025-09-27 15:34:01	INFO	uvicorn.error	Shutting down
+2025-09-27 15:34:01	INFO	uvicorn.error	connection closed
+2025-09-27 15:34:01	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 15:34:01	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 15:34:01	INFO	uvicorn.error	Finished server process [8276]
+2025-09-27 15:35:33	INFO	uvicorn.error	Started server process [2724]
+2025-09-27 15:35:33	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:35:34	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 15:35:34	INFO	uvicorn.error	Application startup complete.
+2025-09-27 15:39:11	INFO	uvicorn.error	Shutting down
+2025-09-27 15:39:11	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 15:39:11	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 15:39:11	INFO	uvicorn.error	Finished server process [2724]
+2025-09-27 15:39:16	INFO	uvicorn.error	Started server process [7212]
+2025-09-27 15:39:16	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:39:16	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 15:39:16	INFO	uvicorn.error	Application startup complete.
+2025-09-27 15:49:53	INFO	uvicorn.error	Shutting down
+2025-09-27 15:49:53	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 15:49:53	ERROR	sqlalchemy.pool.impl.AsyncAdaptedQueuePool	Exception closing connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000010C17D646E0>>
+Traceback (most recent call last):
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 374, in _close_connection
+    self._dialect.do_close(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 720, in do_close
+    dbapi_connection.close()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\dialects\mysql\aiomysql.py", line 109, in close
+    self.await_(self._connection.ensure_closed())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\aiomysql\connection.py", line 350, in ensure_closed
+    await self._writer.drain()
+  File "F:\install\python\Lib\asyncio\streams.py", line 386, in drain
+    await self._protocol._drain_helper()
+  File "F:\install\python\Lib\asyncio\streams.py", line 166, in _drain_helper
+    raise ConnectionResetError('Connection lost')
+ConnectionResetError: Connection lost
+2025-09-27 15:49:53	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 15:49:53	INFO	uvicorn.error	Finished server process [7212]
+2025-09-27 15:50:26	INFO	uvicorn.error	Started server process [20272]
+2025-09-27 15:50:26	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:50:26	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 15:50:26	INFO	uvicorn.error	Application startup complete.
+2025-09-27 15:50:45	INFO	uvicorn.error	Shutting down
+2025-09-27 15:50:45	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 15:50:45	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 15:50:45	INFO	uvicorn.error	Finished server process [20272]
+2025-09-27 15:52:23	INFO	uvicorn.error	Started server process [21056]
+2025-09-27 15:52:23	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:52:23	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 15:52:23	INFO	uvicorn.error	Application startup complete.
+2025-09-27 15:53:34	INFO	uvicorn.error	Shutting down
+2025-09-27 15:53:34	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 15:53:34	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 15:53:34	INFO	uvicorn.error	Finished server process [21056]
+2025-09-27 15:54:38	INFO	uvicorn.error	Started server process [20848]
+2025-09-27 15:54:38	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:54:38	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 15:54:38	INFO	uvicorn.error	Application startup complete.
+2025-09-27 15:58:35	INFO	uvicorn.error	Shutting down
+2025-09-27 15:58:35	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 15:58:35	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 15:58:35	INFO	uvicorn.error	Finished server process [20848]
+2025-09-27 15:59:34	INFO	uvicorn.error	Started server process [12008]
+2025-09-27 15:59:34	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 15:59:34	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 15:59:34	INFO	uvicorn.error	Application startup complete.
+2025-09-27 16:03:17	INFO	uvicorn.error	Shutting down
+2025-09-27 16:03:18	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 16:03:18	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 16:03:18	INFO	uvicorn.error	Finished server process [12008]
+2025-09-27 16:03:58	INFO	uvicorn.error	Started server process [21988]
+2025-09-27 16:03:58	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:03:58	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 16:03:58	INFO	uvicorn.error	Application startup complete.
+2025-09-27 16:04:16	INFO	app.request	GET /health -> 200 1.1ms
+2025-09-27 16:04:16	INFO	uvicorn.access	127.0.0.1:51287 - "GET /health HTTP/1.1" 200
+2025-09-27 16:04:17	INFO	app.request	GET /favicon.ico -> 404 2.7ms
+2025-09-27 16:04:17	INFO	uvicorn.access	127.0.0.1:51287 - "GET /favicon.ico HTTP/1.1" 404
+2025-09-27 16:04:22	INFO	app.request	GET /.well-known/appspecific/com.chrome.devtools.json -> 404 2.0ms
+2025-09-27 16:04:22	INFO	uvicorn.access	127.0.0.1:51287 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404
+2025-09-27 16:05:12	INFO	uvicorn.error	Shutting down
+2025-09-27 16:05:12	INFO	uvicorn.error	Waiting for application shutdown.
+2025-09-27 16:05:12	INFO	uvicorn.error	Application shutdown complete.
+2025-09-27 16:05:12	INFO	uvicorn.error	Finished server process [21988]
+2025-09-27 16:05:18	INFO	uvicorn.error	Started server process [2208]
+2025-09-27 16:05:18	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:05:18	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 16:05:18	INFO	uvicorn.error	Application startup complete.
+2025-09-27 16:18:50	INFO	uvicorn.error	Started server process [16800]
+2025-09-27 16:18:50	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 16:18:54	ERROR	uvicorn.error	Traceback (most recent call last):
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\aiomysql\connection.py", line 527, in _connect
+    self._reader, self._writer = await \
+                                 ^^^^^^^
+    ...<4 lines>...
+            timeout=self.connect_timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\install\python\Lib\asyncio\tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\aiomysql\connection.py", line 88, in _open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\install\python\Lib\asyncio\base_events.py", line 1179, in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+        ', '.join(str(exc) for exc in exceptions)))
+OSError: Multiple exceptions: [Errno 10061] Connect call failed ('::1', 3306, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 3306)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3301, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 447, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1264, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 711, in checkout
+    rec = pool._do_get()
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 388, in _create_connection
+    return _ConnectionRecord(self)
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 673, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 899, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 895, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 661, in connect
+    return dialect.connect(*cargs, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 629, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\dialects\mysql\aiomysql.py", line 164, in connect
+    await_only(creator_fn(*arg, **kw)),
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\aiomysql\connection.py", line 75, in _connect
+    await conn._connect()
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\aiomysql\connection.py", line 563, in _connect
+    raise OperationalError(
+    ...<2 lines>...
+    ) from e
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on 'localhost'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\starlette\routing.py", line 694, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\fastapi\routing.py", line 140, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\fastapi\routing.py", line 140, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\fastapi\routing.py", line 140, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\fastapi\routing.py", line 140, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\fastapi\routing.py", line 140, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\fastapi\routing.py", line 140, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\fastapi\routing.py", line 140, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\fastapi\routing.py", line 140, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\fastapi\routing.py", line 140, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\starlette\routing.py", line 571, in __aenter__
+    await self._router.startup()
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\starlette\routing.py", line 671, in startup
+    await handler()
+  File "F:\agent\CustomerServiceBot\backend\app\main.py", line 65, in on_startup
+    await init_models()
+  File "F:\agent\CustomerServiceBot\backend\app\core\database.py", line 52, in init_models
+    async with engine.begin() as conn:
+               ~~~~~~~~~~~~^^
+  File "F:\install\python\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 1066, in begin
+    async with conn:
+               ^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\base.py", line 121, in __aenter__
+    return await self.start(is_ctxmanager=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 274, in start
+    await greenlet_spawn(self.sync_engine.connect)
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3277, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 145, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2440, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3301, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 447, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1264, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 711, in checkout
+    rec = pool._do_get()
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 388, in _create_connection
+    return _ConnectionRecord(self)
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 673, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 899, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 895, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 661, in connect
+    return dialect.connect(*cargs, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 629, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\dialects\mysql\aiomysql.py", line 164, in connect
+    await_only(creator_fn(*arg, **kw)),
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\aiomysql\connection.py", line 75, in _connect
+    await conn._connect()
+  File "F:\agent\CustomerServiceBot\backend\.venv\Lib\site-packages\aiomysql\connection.py", line 563, in _connect
+    raise OperationalError(
+    ...<2 lines>...
+    ) from e
+sqlalchemy.exc.OperationalError: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on 'localhost'")
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+2025-09-27 16:18:54	ERROR	uvicorn.error	Application startup failed. Exiting.
+2025-09-27 16:20:33	INFO	uvicorn.error	Started server process [5748]
+2025-09-27 16:20:33	INFO	uvicorn.error	Waiting for application startup.
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	SELECT DATABASE()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	SELECT @@sql_mode
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	SELECT @@lower_case_table_names
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tenants`
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`users`
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`conversations`
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`messages`
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_docs`
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`knowledge_terms`
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`agents`
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	DESCRIBE `chatbot_saas`.`tickets`
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	[raw sql] ()
+2025-09-27 16:20:33	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 16:20:33	INFO	uvicorn.error	Application startup complete.
+2025-09-27 16:20:38	INFO	app.request	GET /health -> 200 0.4ms
+2025-09-27 16:20:38	INFO	uvicorn.access	127.0.0.1:59414 - "GET /health HTTP/1.1" 200
+2025-09-27 16:20:39	INFO	app.request	GET /favicon.ico -> 404 0.4ms
+2025-09-27 16:20:39	INFO	uvicorn.access	127.0.0.1:59414 - "GET /favicon.ico HTTP/1.1" 404
+2025-09-27 16:20:48	INFO	app.request	GET /health -> 200 0.5ms
+2025-09-27 16:20:48	INFO	uvicorn.access	127.0.0.1:59454 - "GET /health HTTP/1.1" 200
+2025-09-27 16:20:49	INFO	app.request	GET /favicon.ico -> 404 0.4ms
+2025-09-27 16:20:49	INFO	uvicorn.access	127.0.0.1:59454 - "GET /favicon.ico HTTP/1.1" 404
+2025-09-27 16:54:50	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:54:50	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 16:54:50	INFO	sqlalchemy.engine.Engine	[generated in 0.00684s] (5, 5, 20)
+2025-09-27 16:54:50	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:54:50	INFO	app.request	GET /api/v1/chat/conversations -> 200 44.3ms
+2025-09-27 16:54:50	INFO	uvicorn.access	127.0.0.1:62163 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 16:54:50	INFO	uvicorn.error	127.0.0.1:62167 - "WebSocket /ws/chat?tenant=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTkwMjY0OTMsInVpZCI6NSwidXNlcm5hbWUiOiJ0ZWxlbnRfdGVzdDQiLCJ0aWQiOjUsInJvbGUiOiJhZG1pbiJ9.26Haj1fR_Tbx5pdnMm1SEpiqwMJYYvIfVYBFJwgNeIQ" [accepted]
+2025-09-27 16:54:50	INFO	uvicorn.error	connection open
+2025-09-27 16:54:56	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:54:56	INFO	sqlalchemy.engine.Engine	SELECT knowledge_docs.id, knowledge_docs.tenant_id, knowledge_docs.title, knowledge_docs.content, knowledge_docs.created_at 
+FROM knowledge_docs 
+WHERE knowledge_docs.tenant_id = %s
+2025-09-27 16:54:56	INFO	sqlalchemy.engine.Engine	[generated in 0.00602s] (5,)
+2025-09-27 16:54:56	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:54:56	INFO	app.request	GET /api/v1/knowledge/docs/page -> 200 23.8ms
+2025-09-27 16:54:56	INFO	uvicorn.access	127.0.0.1:62174 - "GET /api/v1/knowledge/docs/page?page=1&size=10 HTTP/1.1" 200
+2025-09-27 16:55:07	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:07	INFO	sqlalchemy.engine.Engine	SELECT users.id, users.tenant_id, users.username, users.email, users.password_hash, users.`role`, users.status, users.created_at 
+FROM users 
+WHERE users.tenant_id = %s
+2025-09-27 16:55:07	INFO	sqlalchemy.engine.Engine	[generated in 0.00121s] (5,)
+2025-09-27 16:55:07	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:07	INFO	app.request	GET /api/v1/admin/users -> 200 10.4ms
+2025-09-27 16:55:07	INFO	uvicorn.access	127.0.0.1:62187 - "GET /api/v1/admin/users HTTP/1.1" 200
+2025-09-27 16:55:11	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:11	INFO	sqlalchemy.engine.Engine	SELECT tickets.id, tickets.tenant_id, tickets.session_id, tickets.user_id, tickets.title, tickets.description, tickets.priority, tickets.status, tickets.assigned_agent_id, tickets.created_at, tickets.assigned_at 
+FROM tickets 
+WHERE tickets.tenant_id = %s
+2025-09-27 16:55:11	INFO	sqlalchemy.engine.Engine	[generated in 0.00097s] (5,)
+2025-09-27 16:55:11	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:11	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:11	INFO	sqlalchemy.engine.Engine	SELECT agents.id, agents.tenant_id, agents.user_id, agents.name, agents.agent_code, agents.status, agents.created_at 
+FROM agents 
+WHERE agents.tenant_id = %s
+2025-09-27 16:55:11	INFO	sqlalchemy.engine.Engine	[generated in 0.00202s] (5,)
+2025-09-27 16:55:11	INFO	app.request	GET /api/v1/tickets/ -> 200 17.8ms
+2025-09-27 16:55:11	INFO	uvicorn.access	127.0.0.1:62200 - "GET /api/v1/tickets/ HTTP/1.1" 200
+2025-09-27 16:55:11	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:11	INFO	app.request	GET /api/v1/agents/list -> 200 21.8ms
+2025-09-27 16:55:11	INFO	uvicorn.access	127.0.0.1:62201 - "GET /api/v1/agents/list HTTP/1.1" 200
+2025-09-27 16:55:13	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:13	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 16:55:13	INFO	sqlalchemy.engine.Engine	[cached since 23.12s ago] (5, 5, 20)
+2025-09-27 16:55:13	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:13	INFO	app.request	GET /api/v1/chat/conversations -> 200 6.4ms
+2025-09-27 16:55:13	INFO	uvicorn.access	127.0.0.1:62207 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 16:55:13	INFO	uvicorn.error	127.0.0.1:62210 - "WebSocket /ws/chat?tenant=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTkwMjY0OTMsInVpZCI6NSwidXNlcm5hbWUiOiJ0ZWxlbnRfdGVzdDQiLCJ0aWQiOjUsInJvbGUiOiJhZG1pbiJ9.26Haj1fR_Tbx5pdnMm1SEpiqwMJYYvIfVYBFJwgNeIQ" [accepted]
+2025-09-27 16:55:13	INFO	uvicorn.error	connection open
+2025-09-27 16:55:14	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:14	INFO	sqlalchemy.engine.Engine	INSERT INTO conversations (tenant_id, user_id, session_id, title, status, created_at) VALUES (%s, %s, %s, %s, %s, %s)
+2025-09-27 16:55:14	INFO	sqlalchemy.engine.Engine	[generated in 0.00069s] (5, 5, '6bf23c2d-69d1-4516-9c4f-560b0d57d9fd', '新对话', 'active', datetime.datetime(2025, 9, 27, 8, 55, 14, 948189))
+2025-09-27 16:55:14	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 16:55:14	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:14	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:14	INFO	sqlalchemy.engine.Engine	[generated in 0.00075s] (10,)
+2025-09-27 16:55:14	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:14	INFO	app.request	POST /api/v1/chat/conversations -> 201 17.3ms
+2025-09-27 16:55:14	INFO	uvicorn.access	127.0.0.1:62213 - "POST /api/v1/chat/conversations HTTP/1.1" 201
+2025-09-27 16:55:27	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:27	INFO	sqlalchemy.engine.Engine	SELECT knowledge_docs.id, knowledge_docs.tenant_id, knowledge_docs.title, knowledge_docs.content, knowledge_docs.created_at 
+FROM knowledge_docs 
+WHERE knowledge_docs.tenant_id = %s
+2025-09-27 16:55:27	INFO	sqlalchemy.engine.Engine	[cached since 31.35s ago] (5,)
+2025-09-27 16:55:27	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:27	INFO	app.request	GET /api/v1/knowledge/docs/page -> 200 9.1ms
+2025-09-27 16:55:27	INFO	uvicorn.access	127.0.0.1:62226 - "GET /api/v1/knowledge/docs/page?page=1&size=10 HTTP/1.1" 200
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	[cached since 38.7s ago] (5, 5, 20)
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:29	INFO	app.request	GET /api/v1/chat/conversations -> 200 8.2ms
+2025-09-27 16:55:29	INFO	uvicorn.access	127.0.0.1:62229 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	[generated in 0.00187s] (10,)
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	[generated in 0.00416s] (10,)
+2025-09-27 16:55:29	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:29	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 17.9ms
+2025-09-27 16:55:29	INFO	uvicorn.access	127.0.0.1:62232 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:55:29	INFO	uvicorn.error	127.0.0.1:62235 - "WebSocket /ws/chat?tenant=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTkwMjY0OTMsInVpZCI6NSwidXNlcm5hbWUiOiJ0ZWxlbnRfdGVzdDQiLCJ0aWQiOjUsInJvbGUiOiJhZG1pbiJ9.26Haj1fR_Tbx5pdnMm1SEpiqwMJYYvIfVYBFJwgNeIQ" [accepted]
+2025-09-27 16:55:29	INFO	uvicorn.error	connection open
+2025-09-27 16:55:32	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:32	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:32	INFO	sqlalchemy.engine.Engine	[cached since 3.125s ago] (10,)
+2025-09-27 16:55:32	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:55:32	INFO	sqlalchemy.engine.Engine	[cached since 3.122s ago] (10,)
+2025-09-27 16:55:32	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:32	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 8.8ms
+2025-09-27 16:55:32	INFO	uvicorn.access	127.0.0.1:62244 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	[cached since 16.92s ago] (10,)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	[generated in 0.00062s] (10,)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	INSERT INTO messages (conversation_id, sender_type, content, created_at) VALUES (%s, %s, %s, %s)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	[generated in 0.00052s] (10, 'user', '你们公司什么产品', datetime.datetime(2025, 9, 27, 8, 55, 46, 80614))
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.id = %s
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	[generated in 0.00077s] (51,)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	INSERT INTO messages (conversation_id, sender_type, content, created_at) VALUES (%s, %s, %s, %s)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	[cached since 0.01332s ago] (10, 'ai', '', datetime.datetime(2025, 9, 27, 8, 55, 46, 93363))
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 16:55:46	INFO	app.request	POST /api/v1/chat/conversations/10/messages -> 201 25.4ms
+2025-09-27 16:55:46	INFO	uvicorn.access	127.0.0.1:62263 - "POST /api/v1/chat/conversations/10/messages HTTP/1.1" 201
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.id = %s
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	[cached since 0.01534s ago] (52,)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	[cached since 16.95s ago] (10,)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	SELECT knowledge_docs.id, knowledge_docs.tenant_id, knowledge_docs.title, knowledge_docs.content, knowledge_docs.created_at, anon_1.score 
+FROM knowledge_docs INNER JOIN (SELECT knowledge_terms.doc_id AS doc_id, sum(knowledge_terms.weight) AS score 
+FROM knowledge_terms 
+WHERE knowledge_terms.tenant_id = %s AND knowledge_terms.term IN (%s, %s, %s, %s, %s, %s, %s, %s) GROUP BY knowledge_terms.doc_id ORDER BY sum(knowledge_terms.weight) DESC 
+ LIMIT %s) AS anon_1 ON knowledge_docs.id = anon_1.doc_id
+2025-09-27 16:55:46	INFO	sqlalchemy.engine.Engine	[generated in 0.00109s] (5, '你', '们', '公', '司', '什', '么', '产', '品', 3)
+2025-09-27 16:55:49	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	[cached since 24.88s ago] (10,)
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	[cached since 24.88s ago] (10,)
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:54	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 4855.0ms
+2025-09-27 16:55:54	INFO	uvicorn.access	127.0.0.1:62267 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	[cached since 63.63s ago] (5, 5, 20)
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:54	INFO	app.request	GET /api/v1/chat/conversations -> 200 5.6ms
+2025-09-27 16:55:54	INFO	uvicorn.access	127.0.0.1:62281 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	[cached since 25.72s ago] (10,)
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	[cached since 25.71s ago] (10,)
+2025-09-27 16:55:54	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:54	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 9.8ms
+2025-09-27 16:55:54	INFO	uvicorn.access	127.0.0.1:62284 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:55:55	INFO	httpx	HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-27 16:55:55	INFO	httpx	HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	UPDATE conversations SET title=%s WHERE conversations.id = %s
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	[generated in 0.00062s] ('公司产品介绍与咨询', 10)
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	[cached since 26.54s ago] (10,)
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	[cached since 26.54s ago] (10,)
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:55	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 7.2ms
+2025-09-27 16:55:55	INFO	uvicorn.access	127.0.0.1:62287 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	UPDATE messages SET content=%s WHERE messages.id = %s
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	[generated in 0.00135s] ('我们公司主要销售乳胶漆、修复砂浆和建筑水泥。如果您对某个产品有具体问题或需要更多信息，请告诉我！', 52)
+2025-09-27 16:55:55	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 16:55:56	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:56	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:56	INFO	sqlalchemy.engine.Engine	[cached since 27.36s ago] (10,)
+2025-09-27 16:55:56	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:55:56	INFO	sqlalchemy.engine.Engine	[cached since 27.36s ago] (10,)
+2025-09-27 16:55:56	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:56	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 11.1ms
+2025-09-27 16:55:56	INFO	uvicorn.access	127.0.0.1:62290 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:55:57	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:57	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:57	INFO	sqlalchemy.engine.Engine	[cached since 28.2s ago] (10,)
+2025-09-27 16:55:57	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:55:57	INFO	sqlalchemy.engine.Engine	[cached since 28.2s ago] (10,)
+2025-09-27 16:55:57	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:57	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 11.0ms
+2025-09-27 16:55:57	INFO	uvicorn.access	127.0.0.1:62293 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:55:58	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:58	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:58	INFO	sqlalchemy.engine.Engine	[cached since 29.03s ago] (10,)
+2025-09-27 16:55:58	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:55:58	INFO	sqlalchemy.engine.Engine	[cached since 29.03s ago] (10,)
+2025-09-27 16:55:58	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:58	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 13.7ms
+2025-09-27 16:55:58	INFO	uvicorn.access	127.0.0.1:62296 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:55:59	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:55:59	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:55:59	INFO	sqlalchemy.engine.Engine	[cached since 29.85s ago] (10,)
+2025-09-27 16:55:59	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:55:59	INFO	sqlalchemy.engine.Engine	[cached since 29.85s ago] (10,)
+2025-09-27 16:55:59	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:55:59	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 12.8ms
+2025-09-27 16:55:59	INFO	uvicorn.access	127.0.0.1:62299 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:57:10	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:57:10	INFO	sqlalchemy.engine.Engine	SELECT tickets.id, tickets.tenant_id, tickets.session_id, tickets.user_id, tickets.title, tickets.description, tickets.priority, tickets.status, tickets.assigned_agent_id, tickets.created_at, tickets.assigned_at 
+FROM tickets 
+WHERE tickets.tenant_id = %s
+2025-09-27 16:57:10	INFO	sqlalchemy.engine.Engine	[cached since 119.6s ago] (5,)
+2025-09-27 16:57:10	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:57:10	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:57:10	INFO	sqlalchemy.engine.Engine	SELECT agents.id, agents.tenant_id, agents.user_id, agents.name, agents.agent_code, agents.status, agents.created_at 
+FROM agents 
+WHERE agents.tenant_id = %s
+2025-09-27 16:57:10	INFO	sqlalchemy.engine.Engine	[cached since 119.6s ago] (5,)
+2025-09-27 16:57:10	INFO	app.request	GET /api/v1/tickets/ -> 200 23.3ms
+2025-09-27 16:57:10	INFO	uvicorn.access	127.0.0.1:62371 - "GET /api/v1/tickets/ HTTP/1.1" 200
+2025-09-27 16:57:10	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:57:10	INFO	app.request	GET /api/v1/agents/list -> 200 22.8ms
+2025-09-27 16:57:10	INFO	uvicorn.access	127.0.0.1:62373 - "GET /api/v1/agents/list HTTP/1.1" 200
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	[cached since 141.3s ago] (5, 5, 20)
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:57:11	INFO	app.request	GET /api/v1/chat/conversations -> 200 6.5ms
+2025-09-27 16:57:11	INFO	uvicorn.access	127.0.0.1:62379 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	[cached since 102.6s ago] (10,)
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	[cached since 102.6s ago] (10,)
+2025-09-27 16:57:11	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:57:11	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 10.6ms
+2025-09-27 16:57:11	INFO	uvicorn.access	127.0.0.1:62382 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:57:11	INFO	uvicorn.error	127.0.0.1:62385 - "WebSocket /ws/chat?tenant=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTkwMjY0OTMsInVpZCI6NSwidXNlcm5hbWUiOiJ0ZWxlbnRfdGVzdDQiLCJ0aWQiOjUsInJvbGUiOiJhZG1pbiJ9.26Haj1fR_Tbx5pdnMm1SEpiqwMJYYvIfVYBFJwgNeIQ" [accepted]
+2025-09-27 16:57:11	INFO	uvicorn.error	connection open
+2025-09-27 16:57:14	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:57:14	INFO	sqlalchemy.engine.Engine	SELECT knowledge_docs.id, knowledge_docs.tenant_id, knowledge_docs.title, knowledge_docs.content, knowledge_docs.created_at 
+FROM knowledge_docs 
+WHERE knowledge_docs.tenant_id = %s
+2025-09-27 16:57:14	INFO	sqlalchemy.engine.Engine	[cached since 137.9s ago] (5,)
+2025-09-27 16:57:14	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:57:14	INFO	app.request	GET /api/v1/knowledge/docs/page -> 200 13.9ms
+2025-09-27 16:57:14	INFO	uvicorn.access	127.0.0.1:62393 - "GET /api/v1/knowledge/docs/page?page=1&size=10 HTTP/1.1" 200
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	[cached since 152s ago] (5, 5, 20)
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:57:22	INFO	app.request	GET /api/v1/chat/conversations -> 200 7.6ms
+2025-09-27 16:57:22	INFO	uvicorn.access	127.0.0.1:62406 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	[cached since 113.3s ago] (10,)
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	[cached since 113.3s ago] (10,)
+2025-09-27 16:57:22	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 16:57:22	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 10.0ms
+2025-09-27 16:57:22	INFO	uvicorn.access	127.0.0.1:62409 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 16:57:22	INFO	uvicorn.error	127.0.0.1:62412 - "WebSocket /ws/chat?tenant=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTkwMjY0OTMsInVpZCI6NSwidXNlcm5hbWUiOiJ0ZWxlbnRfdGVzdDQiLCJ0aWQiOjUsInJvbGUiOiJhZG1pbiJ9.26Haj1fR_Tbx5pdnMm1SEpiqwMJYYvIfVYBFJwgNeIQ" [accepted]
+2025-09-27 16:57:22	INFO	uvicorn.error	connection open
+2025-09-27 17:02:41	INFO	uvicorn.error	connection closed
+2025-09-27 17:02:41	INFO	uvicorn.error	connection closed
+2025-09-27 17:02:41	INFO	uvicorn.error	connection closed
+2025-09-27 17:02:41	INFO	uvicorn.error	connection closed
+2025-09-27 17:02:41	INFO	uvicorn.error	connection closed
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	[cached since 471s ago] (5, 5, 20)
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:02:41	INFO	app.request	GET /api/v1/chat/conversations -> 200 19.6ms
+2025-09-27 17:02:41	INFO	uvicorn.access	127.0.0.1:62608 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	[cached since 432.4s ago] (10,)
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	[cached since 432.4s ago] (10,)
+2025-09-27 17:02:41	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:02:41	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 21.0ms
+2025-09-27 17:02:41	INFO	uvicorn.access	127.0.0.1:62611 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:02:41	INFO	uvicorn.error	127.0.0.1:62615 - "WebSocket /ws/chat?tenant=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTkwMjY0OTMsInVpZCI6NSwidXNlcm5hbWUiOiJ0ZWxlbnRfdGVzdDQiLCJ0aWQiOjUsInJvbGUiOiJhZG1pbiJ9.26Haj1fR_Tbx5pdnMm1SEpiqwMJYYvIfVYBFJwgNeIQ" [accepted]
+2025-09-27 17:02:41	INFO	uvicorn.error	connection open
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 451.5s ago] (10,)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 434.6s ago] (10,)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	INSERT INTO messages (conversation_id, sender_type, content, created_at) VALUES (%s, %s, %s, %s)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 434.6s ago] (10, 'user', '如何重置密码', datetime.datetime(2025, 9, 27, 9, 3, 0, 664336))
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.id = %s
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 434.6s ago] (53,)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	INSERT INTO messages (conversation_id, sender_type, content, created_at) VALUES (%s, %s, %s, %s)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 434.6s ago] (10, 'ai', '', datetime.datetime(2025, 9, 27, 9, 3, 0, 676938))
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 17:03:00	INFO	app.request	POST /api/v1/chat/conversations/10/messages -> 201 36.0ms
+2025-09-27 17:03:00	INFO	uvicorn.access	127.0.0.1:62633 - "POST /api/v1/chat/conversations/10/messages HTTP/1.1" 201
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.id = %s
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 434.6s ago] (54,)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	SELECT knowledge_docs.id, knowledge_docs.tenant_id, knowledge_docs.title, knowledge_docs.content, knowledge_docs.created_at, anon_1.score 
+FROM knowledge_docs INNER JOIN (SELECT knowledge_terms.doc_id AS doc_id, sum(knowledge_terms.weight) AS score 
+FROM knowledge_terms 
+WHERE knowledge_terms.tenant_id = %s AND knowledge_terms.term IN (%s, %s, %s, %s, %s, %s) GROUP BY knowledge_terms.doc_id ORDER BY sum(knowledge_terms.weight) DESC 
+ LIMIT %s) AS anon_1 ON knowledge_docs.id = anon_1.doc_id
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 434.6s ago] (5, '如', '何', '重', '置', '密', '码', 3)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 451.5s ago] (10,)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 451.5s ago] (10,)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:00	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 18.7ms
+2025-09-27 17:03:00	INFO	uvicorn.access	127.0.0.1:62637 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	[cached since 490.3s ago] (5, 5, 20)
+2025-09-27 17:03:00	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:00	INFO	app.request	GET /api/v1/chat/conversations -> 200 8.1ms
+2025-09-27 17:03:00	INFO	uvicorn.access	127.0.0.1:62642 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 17:03:01	INFO	httpx	HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-27 17:03:01	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:01	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:03:01	INFO	sqlalchemy.engine.Engine	[cached since 452.4s ago] (10,)
+2025-09-27 17:03:01	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:03:01	INFO	sqlalchemy.engine.Engine	[cached since 452.4s ago] (10,)
+2025-09-27 17:03:01	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:01	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 12.8ms
+2025-09-27 17:03:01	INFO	uvicorn.access	127.0.0.1:62646 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:03:02	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:02	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:03:02	INFO	sqlalchemy.engine.Engine	[cached since 453.2s ago] (10,)
+2025-09-27 17:03:02	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:03:02	INFO	sqlalchemy.engine.Engine	[cached since 453.2s ago] (10,)
+2025-09-27 17:03:02	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:02	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 10.0ms
+2025-09-27 17:03:02	INFO	uvicorn.access	127.0.0.1:62649 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:03:03	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:03	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:03:03	INFO	sqlalchemy.engine.Engine	[cached since 454.1s ago] (10,)
+2025-09-27 17:03:03	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:03:03	INFO	sqlalchemy.engine.Engine	[cached since 454.1s ago] (10,)
+2025-09-27 17:03:03	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:03	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 25.1ms
+2025-09-27 17:03:03	INFO	uvicorn.access	127.0.0.1:62652 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:03:03	INFO	sqlalchemy.engine.Engine	UPDATE messages SET content=%s WHERE messages.id = %s
+2025-09-27 17:03:03	INFO	sqlalchemy.engine.Engine	[cached since 427.3s ago] ('您可以通过以下步骤重置密码：\n\n1. 在登录页面，点击“忘记密码？”链接。\n2. 输入您的注册邮箱或用户名。\n3. 检查您的邮箱，找到重置密码的邮件，并按照邮件中的指示进行操作。\n\n如果您在重置过程中遇到问题，请随时联系客服寻求帮助。', 54)
+2025-09-27 17:03:03	INFO	sqlalchemy.engine.Engine	COMMIT
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	[cached since 454.9s ago] (10,)
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	[cached since 454.9s ago] (10,)
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:04	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 23.2ms
+2025-09-27 17:03:04	INFO	uvicorn.access	127.0.0.1:62662 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	[cached since 455.8s ago] (10,)
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	[cached since 455.8s ago] (10,)
+2025-09-27 17:03:04	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:04	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 13.1ms
+2025-09-27 17:03:04	INFO	uvicorn.access	127.0.0.1:62671 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:03:05	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:05	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:03:05	INFO	sqlalchemy.engine.Engine	[cached since 456.6s ago] (10,)
+2025-09-27 17:03:05	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:03:05	INFO	sqlalchemy.engine.Engine	[cached since 456.6s ago] (10,)
+2025-09-27 17:03:05	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:05	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 7.5ms
+2025-09-27 17:03:05	INFO	uvicorn.access	127.0.0.1:62674 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:03:17	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:03:17	INFO	sqlalchemy.engine.Engine	SELECT knowledge_docs.id, knowledge_docs.tenant_id, knowledge_docs.title, knowledge_docs.content, knowledge_docs.created_at 
+FROM knowledge_docs 
+WHERE knowledge_docs.tenant_id = %s
+2025-09-27 17:03:17	INFO	sqlalchemy.engine.Engine	[cached since 501.5s ago] (5,)
+2025-09-27 17:03:17	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:03:17	INFO	app.request	GET /api/v1/knowledge/docs/page -> 200 11.6ms
+2025-09-27 17:03:17	INFO	uvicorn.access	127.0.0.1:62698 - "GET /api/v1/knowledge/docs/page?page=1&size=10 HTTP/1.1" 200
+2025-09-27 17:11:35	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:11:35	INFO	sqlalchemy.engine.Engine	SELECT users.id, users.tenant_id, users.username, users.email, users.password_hash, users.`role`, users.status, users.created_at 
+FROM users 
+WHERE users.tenant_id = %s
+2025-09-27 17:11:35	INFO	sqlalchemy.engine.Engine	[cached since 987.6s ago] (5,)
+2025-09-27 17:11:35	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:11:35	INFO	app.request	GET /api/v1/admin/users -> 200 18.8ms
+2025-09-27 17:11:35	INFO	uvicorn.access	127.0.0.1:63403 - "GET /api/v1/admin/users HTTP/1.1" 200
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	SELECT count(*) AS count_1 
+FROM conversations 
+WHERE conversations.tenant_id = %s
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	[generated in 0.00063s] (5,)
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	SELECT count(*) AS count_1 
+FROM messages INNER JOIN conversations ON conversations.id = messages.conversation_id 
+WHERE conversations.tenant_id = %s
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	[generated in 0.00162s] (5,)
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	SELECT count(*) AS count_1 
+FROM knowledge_docs 
+WHERE knowledge_docs.tenant_id = %s
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	[generated in 0.00073s] (5,)
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	SELECT count(*) AS count_1 
+FROM tickets 
+WHERE tickets.tenant_id = %s
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	[generated in 0.00083s] (5,)
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	SELECT count(*) AS count_1 
+FROM agents 
+WHERE agents.tenant_id = %s
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	[generated in 0.00076s] (5,)
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	SELECT count(*) AS count_1 
+FROM users 
+WHERE users.tenant_id = %s
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	[generated in 0.00066s] (5,)
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	SELECT tickets.status, count(*) AS count_1 
+FROM tickets 
+WHERE tickets.tenant_id = %s GROUP BY tickets.status
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	[generated in 0.00068s] (5,)
+2025-09-27 17:11:37	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:11:37	INFO	app.request	GET /api/v1/analytics/summary -> 200 41.0ms
+2025-09-27 17:11:37	INFO	uvicorn.access	127.0.0.1:63418 - "GET /api/v1/analytics/summary HTTP/1.1" 200
+2025-09-27 17:11:43	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:11:43	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 17:11:43	INFO	sqlalchemy.engine.Engine	[cached since 1014s ago] (5, 5, 20)
+2025-09-27 17:11:43	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:11:43	INFO	app.request	GET /api/v1/chat/conversations -> 200 12.7ms
+2025-09-27 17:11:43	INFO	uvicorn.access	127.0.0.1:63429 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 17:11:43	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:11:43	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:11:43	INFO	sqlalchemy.engine.Engine	[cached since 974.8s ago] (10,)
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	[cached since 974.8s ago] (10,)
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:11:44	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 15.0ms
+2025-09-27 17:11:44	INFO	uvicorn.access	127.0.0.1:63433 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:11:44	INFO	uvicorn.error	127.0.0.1:63436 - "WebSocket /ws/chat?tenant=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTkwMjY0OTMsInVpZCI6NSwidXNlcm5hbWUiOiJ0ZWxlbnRfdGVzdDQiLCJ0aWQiOjUsInJvbGUiOiJhZG1pbiJ9.26Haj1fR_Tbx5pdnMm1SEpiqwMJYYvIfVYBFJwgNeIQ" [accepted]
+2025-09-27 17:11:44	INFO	uvicorn.error	connection open
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	SELECT tickets.id, tickets.tenant_id, tickets.session_id, tickets.user_id, tickets.title, tickets.description, tickets.priority, tickets.status, tickets.assigned_agent_id, tickets.created_at, tickets.assigned_at 
+FROM tickets 
+WHERE tickets.tenant_id = %s
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	[cached since 993.8s ago] (5,)
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	SELECT agents.id, agents.tenant_id, agents.user_id, agents.name, agents.agent_code, agents.status, agents.created_at 
+FROM agents 
+WHERE agents.tenant_id = %s
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	[cached since 993.8s ago] (5,)
+2025-09-27 17:11:44	INFO	app.request	GET /api/v1/tickets/ -> 200 11.5ms
+2025-09-27 17:11:44	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:11:44	INFO	uvicorn.access	127.0.0.1:63440 - "GET /api/v1/tickets/ HTTP/1.1" 200
+2025-09-27 17:11:44	INFO	app.request	GET /api/v1/agents/list -> 200 13.8ms
+2025-09-27 17:11:44	INFO	uvicorn.access	127.0.0.1:63442 - "GET /api/v1/agents/list HTTP/1.1" 200
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.tenant_id = %s AND conversations.user_id = %s ORDER BY conversations.created_at DESC 
+ LIMIT %s
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	[cached since 1017s ago] (5, 5, 20)
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:11:47	INFO	app.request	GET /api/v1/chat/conversations -> 200 7.1ms
+2025-09-27 17:11:47	INFO	uvicorn.access	127.0.0.1:63446 - "GET /api/v1/chat/conversations HTTP/1.1" 200
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	BEGIN (implicit)
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	SELECT conversations.id, conversations.tenant_id, conversations.user_id, conversations.session_id, conversations.title, conversations.status, conversations.created_at 
+FROM conversations 
+WHERE conversations.id = %s
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	[cached since 978s ago] (10,)
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	SELECT messages.id, messages.conversation_id, messages.sender_type, messages.content, messages.created_at 
+FROM messages 
+WHERE messages.conversation_id = %s ORDER BY messages.created_at ASC
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	[cached since 978s ago] (10,)
+2025-09-27 17:11:47	INFO	sqlalchemy.engine.Engine	ROLLBACK
+2025-09-27 17:11:47	INFO	app.request	GET /api/v1/chat/conversations/10/messages -> 200 9.7ms
+2025-09-27 17:11:47	INFO	uvicorn.access	127.0.0.1:63449 - "GET /api/v1/chat/conversations/10/messages HTTP/1.1" 200
+2025-09-27 17:11:47	INFO	uvicorn.error	127.0.0.1:63452 - "WebSocket /ws/chat?tenant=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTkwMjY0OTMsInVpZCI6NSwidXNlcm5hbWUiOiJ0ZWxlbnRfdGVzdDQiLCJ0aWQiOjUsInJvbGUiOiJhZG1pbiJ9.26Haj1fR_Tbx5pdnMm1SEpiqwMJYYvIfVYBFJwgNeIQ" [accepted]
+2025-09-27 17:11:47	INFO	uvicorn.error	connection open

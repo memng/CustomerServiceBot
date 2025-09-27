@@ -26,7 +26,7 @@
         <div v-if="transferTicketId" style="margin-bottom:8px;border:1px dashed var(--border);border-radius:10px;padding:8px;background:#101528;">
           已为您创建人工工单：#{{ transferTicketId }}。客服稍后会接入。
         </div>
-        <div style="flex:1;overflow:auto;border:1px solid var(--border);border-radius:12px;padding:12px;background:#0f1320;">
+        <div ref="boxRef" style="flex:1;overflow:auto;border:1px solid var(--border);border-radius:12px;padding:12px;background:#0f1320;">
           <div v-for="m in messages" :key="m.id" :style="{margin:'8px 0'}">
             <b>{{ m.sender_type }}:</b> {{ m.content }}
           </div>
@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, nextTick } from 'vue'
 import request from '../utils/request'
 import { useAuthStore } from '../stores/auth'
 import Shell from '../components/Shell.vue'
@@ -57,6 +57,13 @@ const text = ref('')
 const isSending = ref(false)
 const transferTicketId = ref<number | null>(null)
 let ws: WebSocket | null = null
+const boxRef = ref<HTMLDivElement | null>(null)
+const scrollToBottom = async () => {
+  await nextTick()
+  const el = boxRef.value
+  if (!el) return
+  try { el.scrollTop = el.scrollHeight } catch {}
+}
 
 const listConversations = async () => {
   const { data } = await request.get('/chat/conversations')
@@ -144,6 +151,22 @@ const connectWS = () => {
         }
         // 也刷新对话列表以反映标题更新
         try { await listConversations() } catch {}
+        scrollToBottom()
+      }
+      // 流式事件处理
+      if (current.value && data.conversation_id === current.value.id) {
+        if (data.type === 'ai_stream_start' && data.message_id) {
+          messages.value.push({ id: data.message_id, sender_type: 'ai', content: '' })
+          scrollToBottom()
+        } else if (data.type === 'ai_stream_delta' && data.message_id && typeof data.delta === 'string') {
+          const m = messages.value.find((x: any) => x.id === data.message_id)
+          if (m) m.content = (m.content || '') + data.delta
+          scrollToBottom()
+        } else if (data.type === 'ai_stream_end' && data.message_id) {
+          const m = messages.value.find((x: any) => x.id === data.message_id)
+          if (m && typeof data.content === 'string') m.content = data.content
+          scrollToBottom()
+        }
       }
       if (data.type === 'ticket_created' && current.value && data.session_id === current.value.session_id) {
         transferTicketId.value = Number(data.ticket_id) || null
