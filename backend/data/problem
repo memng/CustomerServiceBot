@@ -1,0 +1,37 @@
+> 初步结论：这是典型的 aiomysql 连接被并发复用导致的错误。
+
+  关键信息与原因分析
+
+  - 报错含义：RuntimeError: readexactly() called while another coroutine is already waiting for incoming data 表示同一个 asyncio StreamReader（也就是同一条 MySQL 连接）被两个协程同时读数据。aiomysql/asyncio 不允许一个连接被并发使用。
+  - 触发场景（常见）：
+      - 在并发协程里复用了同一个 AsyncSession/连接（例如用全局 session、把同一个 session 传给 asyncio.gather、或在中间件和路由里共享同一个 session）。
+      - 依赖注入导致的生命周期管理错误，导致连接/Session 没有按请求正确关闭与回收，从而出现连接在异步流程里被意外复用。
+  - 你项目里的可疑点：
+      - 依赖注入 get_db_session 的实现方式会绕开 FastAPI 对「yield 型依赖」的善后管理，从而导致 Session 没有在请求结束后被正确关闭。
+          - 位置：backend/app/api/deps.py:16
+          - 代码：async def get_db_session(): async for session in get_db(): return session
+          - 问题：这里把 generator 依赖 get_db() 解了一层并直接 return，使得 FastAPI 不会在请求完成后自动 aclose 该 generator，从而不会退出 get_db() 里的 async with 语句块。结果是 Session/连接生命周期失控，容易造成连接泄漏或异常复用，进
+  而在并发下触发 aiomysql 的“同时读”错误。
+      - 其它地方没有发现显式的并发查询（如 asyncio.gather 使用同一个 db），login 处理逻辑是顺序 await，路由/中间件也没有对 DB 的额外访问。因此最可能的根因仍是 Session 生命周期不当而引发的连接并发复用。
+  - 日志线索解释：
+      - 你看到的 SELECT 日志（sqlalchemy.engine.Engine BEGIN/SELECT ...）是 SQLAlchemy 的 echo 输出，说明查询确实开始执行了。报错栈在 aiomysql 的 _read_packet/_read_bytes 内，正是驱动在读服务端数据包时被另一协程“抢读”导致。
+
+  建议的验证方向（先不改代码，便于定位）
+
+  - 单请求压测 vs. 并发：单个 /login 请求一般不触发；并发多次 /login 更容易复现，可验证是否与并发度相关。
+  - 临时在依赖里打印 Session/连接 id：在 get_db() 里打印 id(session) 与底层连接 id（如 session.connection() 里 engine 的连接标识），看是否出现多个请求共享同一底层连接的迹象。
+  - 观察连接池占用：因为 get_db_session 的实现可能导致会话未及时关闭，连接池可能被“占满”，随后出现异常状态下的连接复用。
+
+  修复思路（你确认后我再改）
+
+  - 让 FastAPI 正确托管会话生命周期：
+      - 直接把依赖从 Depends(get_db_session) 换成 Depends(get_db)，或者把 get_db_session 改为 yield 型依赖（async with AsyncSessionLocal(): yield session），避免“return session”绕过清理。
+  - 确保“一请求一会话”，且不要把同一个 AsyncSession 在多个协程里并发使用（避免对同一 db 对象做 asyncio.gather）。
+  - 如仍用 MySQL，考虑将驱动从 aiomysql 切到 asyncmy（mysql+asyncmy://），asyncmy 对并发和稳定性更好；现有 SQLAlchemy 配置基本兼容。
+  - 保留 pool_pre_ping=True 没问题，但务必把会话正确关闭，让连接回到池中。
+
+  如果需要，我可以：
+
+  - 精确调整依赖注入，确保请求结束后总能正确关闭 Session。
+  - 帮你做一个小的诊断日志，确认是否真的存在底层连接被并发复用的情况。
+  - 在不改变业务逻辑的前提下验证换用 asyncmy 是否直接消除该错误。

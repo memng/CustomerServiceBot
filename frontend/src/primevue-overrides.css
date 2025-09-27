@@ -1,0 +1,119 @@
+/*
+  PrimeVue dark theme blending with app's custom palette.
+  We keep the dark theme tokens but align surfaces and borders
+  with our CSS variables from styles.css.
+*/
+
+:root {
+  /* ensure theme picks up readable text */
+  color-scheme: dark;
+}
+
+/* General component text color */
+.p-component {
+  color: var(--text);
+}
+
+/* Inputs */
+.p-inputtext,
+.p-password .p-inputtext,
+.p-inputnumber .p-inputnumber-input {
+  background: #0f1320;
+  color: var(--text);
+  border-color: var(--border);
+}
+.p-inputtext::placeholder { color: var(--muted); opacity: 0.8; }
+.p-inputtext:enabled:focus,
+.p-password .p-inputtext:enabled:focus,
+.p-inputnumber .p-inputnumber-input:enabled:focus {
+  box-shadow: none;
+  border-color: var(--primary);
+}
+
+/* Dropdown */
+.p-dropdown {
+  background: #0f1320;
+  border-color: var(--border);
+  color: var(--text);
+}
+.p-dropdown .p-dropdown-label { color: var(--text); }
+.p-dropdown-panel {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+.p-dropdown-items .p-dropdown-item { color: var(--text); }
+.p-dropdown-items .p-dropdown-item.p-highlight {
+  background: rgba(110, 168, 254, 0.15);
+  color: var(--text);
+}
+
+/* Buttons */
+.p-button {
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-strong) 100%);
+  border: none;
+  color: #0b1220;
+}
+.p-button:enabled:hover { filter: brightness(1.05); }
+.p-button.p-button-outlined {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* DataTable */
+.p-datatable {
+  background: transparent;
+  color: var(--text);
+}
+.p-datatable .p-datatable-header {
+  background: transparent;
+  border: none;
+}
+.p-datatable .p-datatable-thead > tr > th {
+  background: var(--bg-accent);
+  color: var(--text);
+  border-color: var(--border);
+}
+.p-datatable .p-datatable-tbody > tr > td {
+  background: #0f1320;
+  color: var(--text);
+  border-color: var(--border);
+}
+.p-datatable .p-datatable-tbody > tr:hover > td {
+  background: #131935;
+}
+.p-datatable .p-paginator {
+  background: transparent;
+  border: none;
+}
+
+/* Panels, cards, popups */
+.p-panel, .p-card, .p-dialog, .p-confirm-dialog, .p-overlaypanel, .p-datepicker {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+.p-dialog .p-dialog-header, .p-dialog .p-dialog-footer { background: var(--card); border-color: var(--border); }
+
+/* Menubar */
+.p-menubar {
+  background: transparent;
+  color: var(--text);
+  border: none;
+}
+.p-menubar .p-menubar-root-list > .p-menuitem > .p-menuitem-content {
+  color: var(--text);
+  background: transparent;
+  border-radius: 8px;
+}
+.p-menubar .p-menubar-root-list > .p-menuitem > .p-menuitem-content:hover {
+  background: rgba(255,255,255,0.06);
+}
+.p-menubar .p-submenu-list {
+  background: var(--card);
+  border-color: var(--border);
+}
+.p-menubar .p-menuitem-link {
+  color: var(--text);
+}

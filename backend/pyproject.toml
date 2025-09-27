@@ -1,0 +1,51 @@
+[project]
+name = "chatbot-backend"
+version = "0.1.0"
+description = "AI Customer Service System Backend (MVP)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Customer Service Bot" }]
+
+dependencies = [
+    "fastapi>=0.104",
+    "uvicorn[standard]>=0.23",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "sqlalchemy>=2.0",
+    "aiosqlite>=0.19",
+    "PyJWT>=2.8",
+    "aiomysql>=0.2; platform_system != 'Windows'",
+    "pymysql>=1.1",
+    "numpy>=1.26",
+    "celery>=5.5.3",
+    "python-multipart>=0.0.20",
+    "aiomysql>=0.2.0",
+    "email-validator>=2.0",
+    "langchain-openai>=0.3.33",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.10",
+    "isort>=5.12",
+    "pytest>=7.4",
+]
+rag = [
+    "langchain-core>=0.2",
+    "langchain-community>=0.2",
+    "chromadb>=0.5",
+]
+openai = [
+    "langchain-openai>=0.2",
+]
+worker = [
+    "celery>=5.3",
+    "redis>=5.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
